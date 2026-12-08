@@ -46,6 +46,36 @@ void print_dec(int dec)
 		dec %= divisor;
 		divisor /= 10;
 	}
+	return;
+}
+
+/**
+ * print_undec - Print unsigned decimal numbers with _putchar
+ * @dec: take a unsigned int
+ *
+ * Return: void
+ */
+void print_undec(unsigned int undec)
+{
+	unsigned int digit, divisor;
+
+	divisor = 1;
+	if (undec == 0)
+	{
+		_putchar(undec + '0');
+		return;
+	}
+
+	while (divisor * 10 <= undec)
+		divisor = divisor * 10;
+	while (divisor > 0)
+	{
+		digit = undec / divisor;
+		_putchar(digit + '0');
+		undec %= divisor;
+		divisor /= 10;
+	}
+	return;
 }
 
 /**
@@ -66,6 +96,8 @@ int _printf(const char *format, ...)
 		{
 			if (format[i + 1] == 'd' || format[i + 1] == 'i')
 				print_dec(va_arg(args, int));
+			if (format[i + 1] == 'u')
+				print_undec(va_arg(args, unsigned int));
 
 			i++;
 		}
