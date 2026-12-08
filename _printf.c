@@ -4,6 +4,46 @@
 #include "main.h"
 
 /**
+ * _putchar - write char
+ * @c: char
+ *
+ * Return: write char
+ */
+int _putchar(char c)
+{
+	return (write(1, &c, 1));
+}
+
+/**
+ * print_char - print a single char
+ *
+ * @c: char
+ * Return: 0
+ */
+int print_char(char c)
+{
+	_putchar(c);
+	return (0);
+}
+
+/**
+ * print_str - print a str
+ *
+ * @c: char
+ * Return: 0
+ */
+int print_str(char *c)
+{
+	int i;
+
+	for (i = 0; c[i] != '\0'; i++)
+	{
+		_putchar(c[i]);
+	}
+	return (0);
+}
+
+/**
  * _printf - printf
  * @format: sentense
  *
@@ -21,10 +61,16 @@ int _printf(const char *format, ...)
 		{
 			if (format[i + 1] == 'd' || format[i + 1] == 'i')
 				print_dec(va_arg(args, int));
-			if (format[i + 1] == 'u')
+			else if (format[i + 1] == 'u')
 				print_undec(va_arg(args, unsigned int));
-			if (format[i + 1] == 'o')
+			else if (format[i + 1] == 'o')
 				print_octal(va_arg(args, unsigned int));
+			else if (format[i + 1] == 'x')
+				print_hexa(va_arg(args, unsigned int));
+			else if (format[i + 1] == 'c')
+				print_char(va_arg(args, int));
+			else if (format[i + 1] == 's')
+				print_str(va_arg(args, char *));
 			i++;
 		}
 		else

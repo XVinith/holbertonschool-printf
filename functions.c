@@ -21,21 +21,10 @@ int var_detect(char c)
 }
 
 /**
- * _putchar - write char
- * @c: char
- *
- * Return: write char
- */
-int _putchar(char c)
-{
-	return (write(1, &c, 1));
-}
-
-/**
  * print_dec - Print decimal numbers with _putchar
  * @dec: take a int
  *
- * Return: void
+ * Return: 0
  */
 int print_dec(int dec)
 {
@@ -70,7 +59,7 @@ int print_dec(int dec)
  * print_undec - Print unsigned decimal numbers with _putchar
  * @undec: take a unsigned int
  *
- * Return: void
+ * Return: 0
  */
 int print_undec(unsigned int undec)
 {
@@ -99,7 +88,7 @@ int print_undec(unsigned int undec)
  * print_octal - Print unsigned decimal numbers with _putchar
  * @octal: take a unsigned int
  *
- * Return: void
+ * Return: 0
  */
 int print_octal(unsigned int octal)
 {
@@ -120,6 +109,50 @@ int print_octal(unsigned int octal)
 		_putchar(digit + '0');
 		octal %= divisor;
 		divisor /= 8;
+	}
+	return (0);
+}
+
+/**
+ * print_hexa - Print unsigned decimal numbers with _putchar
+ * @hexa: take a unsigned int
+ *
+ * Return: 0
+ */
+int print_hexa(unsigned int hexa)
+{
+	unsigned int digit, divisor;
+
+	divisor = 1;
+	if (hexa == 0)
+	{
+		_putchar(hexa + '0');
+		return (0);
+	}
+
+	while (divisor <= hexa / 16)
+		divisor = divisor * 16;
+	while (divisor > 0)
+	{
+		digit = hexa / divisor;
+
+		if (digit < 10)
+			_putchar(digit + '0');
+		if (digit == 10)
+			_putchar('a');
+		if (digit == 11)
+			_putchar('b');
+		if (digit == 12)
+			_putchar('c');
+		if (digit == 13)
+			_putchar('d');
+		if (digit == 14)
+			_putchar('e');
+		if (digit == 15)
+			_putchar('f');
+
+		hexa %= divisor;
+		divisor /= 16;
 	}
 	return (0);
 }

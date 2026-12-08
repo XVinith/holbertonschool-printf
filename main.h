@@ -11,5 +11,6 @@ int var_detect(char c);
 int print_dec(int dec);
 int print_undec(unsigned int undec);
 int print_octal(unsigned int octal);
+char *print_hexa(unsigned int hexa);
 
 #endif
