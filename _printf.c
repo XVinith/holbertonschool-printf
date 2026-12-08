@@ -23,8 +23,7 @@ int _putchar(char c)
 int print_char(char c)
 {
 	_putchar(c);
-	_putchar('\0');
-	return (0);
+	return (1);
 }
 
 /**
@@ -41,8 +40,7 @@ int print_str(char *c)
 	{
 		_putchar(c[i]);
 	}
-	_putchar('\0');
-	return (0);
+	return (i);
 }
 
 /**
@@ -53,26 +51,27 @@ int print_str(char *c)
  */
 int _printf(const char *format, ...)
 {
-	int i;
+	int i, count;
 	va_list args;
 
+	count = 0;
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
 		if ((format[i] == '%') && var_detect(format[i + 1]))
 		{
 			if (format[i + 1] == 'd' || format[i + 1] == 'i')
-				print_dec(va_arg(args, int));
+				count += print_dec(va_arg(args, int));
 			else if (format[i + 1] == 'u')
-				print_undec(va_arg(args, unsigned int));
+				count += print_undec(va_arg(args, unsigned int));
 			else if (format[i + 1] == 'o')
-				print_octal(va_arg(args, unsigned int));
+				count += print_octal(va_arg(args, unsigned int));
 			else if (format[i + 1] == 'x')
-				print_hexa(va_arg(args, unsigned int));
+				count += print_hexa(va_arg(args, unsigned int));
 			else if (format[i + 1] == 'c')
-				print_char(va_arg(args, int));
+				count += print_char(va_arg(args, int));
 			else if (format[i + 1] == 's')
-				print_str(va_arg(args, char *));
+				count += print_str(va_arg(args, char *));
 			i++;
 		}
 		else
@@ -80,5 +79,5 @@ int _printf(const char *format, ...)
 	}
 
 	va_end(args);
-	return (i);
+	return (count);
 }
