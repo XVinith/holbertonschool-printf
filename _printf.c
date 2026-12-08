@@ -23,6 +23,7 @@ int _putchar(char c)
 int print_char(char c)
 {
 	_putchar(c);
+	_putchar('\0');
 	return (0);
 }
 
@@ -40,6 +41,7 @@ int print_str(char *c)
 	{
 		_putchar(c[i]);
 	}
+	_putchar('\0');
 	return (0);
 }
 
