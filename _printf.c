@@ -66,7 +66,7 @@ void print_undec(unsigned int undec)
 		return;
 	}
 
-	while (divisor * 10 <= undec)
+	while (divisor <= undec / 10)
 		divisor = divisor * 10;
 	while (divisor > 0)
 	{
