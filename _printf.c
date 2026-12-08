@@ -15,6 +15,18 @@ int _putchar(char c)
 }
 
 /**
+ * print_dec - Print decimal numbers with _putchar
+ *
+ * @dec: take a int
+ * Return: void
+ */
+void print_dec(int dec)
+{
+	_putchar((dec / 10) + '0');
+	_putchar((dec % 10) + '0');
+}
+
+/**
  * _printf - printf
  * @format: sentense
  *
@@ -23,21 +35,23 @@ int _putchar(char c)
 int _printf(const char *format, ...)
 {
 	int i;
-	va_list argc;
+	va_list args;
 
-	va_start(argc, format);
+	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
 		if ((format[i] == '%') && var_detect(format[i + 1]))
 		{
-			_putchar('(');
-			_putchar('x');
-			_putchar(')');
+			if (format[i + 1] == 'd' || format[i + 1] == 'i')
+			{
+				print_dec(va_arg(args, int));
+			}
 			i++;
 		}
 		else
-			_putchar(format[i]);
+		_putchar(format[i]);
 	}
 
-	return (0);
+	va_end(args);
+	return (i);
 }
