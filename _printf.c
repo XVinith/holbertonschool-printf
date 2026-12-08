@@ -16,14 +16,30 @@ int _putchar(char c)
 
 /**
  * print_dec - Print decimal numbers with _putchar
- *
  * @dec: take a int
+ *
  * Return: void
  */
 void print_dec(int dec)
 {
-	_putchar((dec / 10) + '0');
-	_putchar((dec % 10) + '0');
+	int digit, divisor;
+
+	divisor = 1;
+	if (dec == 0)
+	{
+		_putchar(dec + '0');
+		return;
+	}
+	while (divisor * 10 <= dec)
+		divisor = divisor * 10;
+	
+	while (divisor > 0)
+	{
+		digit = dec / divisor;
+		_putchar(digit + '0');
+		dec %= divisor;
+		divisor /= 10;
+	}
 }
 
 /**
@@ -43,9 +59,8 @@ int _printf(const char *format, ...)
 		if ((format[i] == '%') && var_detect(format[i + 1]))
 		{
 			if (format[i + 1] == 'd' || format[i + 1] == 'i')
-			{
 				print_dec(va_arg(args, int));
-			}
+
 			i++;
 		}
 		else
