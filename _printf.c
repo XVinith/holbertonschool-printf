@@ -24,15 +24,21 @@ void print_dec(int dec)
 {
 	int digit, divisor;
 
+	if (dec < 0)
+	{
+		dec = -dec;
+		_putchar('-');
+	}
+
 	divisor = 1;
 	if (dec == 0)
 	{
 		_putchar(dec + '0');
 		return;
 	}
+
 	while (divisor * 10 <= dec)
 		divisor = divisor * 10;
-	
 	while (divisor > 0)
 	{
 		digit = dec / divisor;
