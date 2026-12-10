@@ -56,10 +56,10 @@ int print_str(char *c)
  */
 int _printf(const char *format, ...)
 {
-	int i, lenght;
+	int i, lenght = 0;
 	va_list args;
+	char tab[] = {0, 0};
 
-	lenght = 0;
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
@@ -80,7 +80,10 @@ int _printf(const char *format, ...)
 			else if (format[i + 1] == 's')
 				lenght += print_str(va_arg(args, char *));
 			else if (format[i + 1] == '%')
-				lenght += print_str((char *)'%');
+			{
+				tab[0] = '%';
+				lenght += print_str(tab);
+			}
 			i++;
 		}
 		else
