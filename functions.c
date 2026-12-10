@@ -1,4 +1,4 @@
-#include "main.h"
+#include "_printf.h"
 
 /**
  * var_detect - detecte variables
@@ -9,7 +9,7 @@
 int var_detect(char c)
 {
 	int i;
-	char *ident = "dicspuxo";
+	char *ident = "%dicspuXxo";
 
 	for (i = 0; ident[i]; i++)
 	{
@@ -28,8 +28,15 @@ int var_detect(char c)
  */
 int print_dec(int dec)
 {
-	int digit, divisor;
+	int digit, divisor, len;
 
+	if (dec == INT_MIN)
+	{
+		len = write(1, "-2147483648", 12);
+		return (len - 1);
+	}
+
+	len = 0;
 	if (dec < 0)
 	{
 		dec = -dec;
@@ -39,8 +46,8 @@ int print_dec(int dec)
 	divisor = 1;
 	if (dec == 0)
 	{
-		_putchar(dec + '0');
-		return (0);
+		len += _putchar(dec + '0');
+		return (len);
 	}
 
 	while (divisor * 10 <= dec)
@@ -48,11 +55,11 @@ int print_dec(int dec)
 	while (divisor > 0)
 	{
 		digit = dec / divisor;
-		_putchar(digit + '0');
+		len += _putchar(digit + '0');
 		dec %= divisor;
 		divisor /= 10;
 	}
-	return (0);
+	return (len);
 }
 
 /**
@@ -63,13 +70,14 @@ int print_dec(int dec)
  */
 int print_undec(unsigned int undec)
 {
-	unsigned int digit, divisor;
+	unsigned int digit, divisor, len;
 
+	len = 0;
 	divisor = 1;
 	if (undec == 0)
 	{
-		_putchar(undec + '0');
-		return (0);
+		len += _putchar(undec + '0');
+		return (len);
 	}
 
 	while (divisor <= undec / 10)
@@ -77,11 +85,11 @@ int print_undec(unsigned int undec)
 	while (divisor > 0)
 	{
 		digit = undec / divisor;
-		_putchar(digit + '0');
+		len += _putchar(digit + '0');
 		undec %= divisor;
 		divisor /= 10;
 	}
-	return (0);
+	return (len);
 }
 
 /**
@@ -92,13 +100,14 @@ int print_undec(unsigned int undec)
  */
 int print_octal(unsigned int octal)
 {
-	unsigned int digit, divisor;
+	unsigned int digit, divisor, len;
 
+	len = 0;
 	divisor = 1;
 	if (octal == 0)
 	{
-		_putchar(octal + '0');
-		return (0);
+		len += _putchar(octal + '0');
+		return (len);
 	}
 
 	while (divisor <= octal / 8)
@@ -106,11 +115,11 @@ int print_octal(unsigned int octal)
 	while (divisor > 0)
 	{
 		digit = octal / divisor;
-		_putchar(digit + '0');
+		len += _putchar(digit + '0');
 		octal %= divisor;
 		divisor /= 8;
 	}
-	return (0);
+	return (len);
 }
 
 /**
@@ -119,15 +128,16 @@ int print_octal(unsigned int octal)
  *
  * Return: 0
  */
-int print_hexa(unsigned int hexa)
+int print_hexa(unsigned int hexa, char x)
 {
-	unsigned int digit, divisor;
+	unsigned int digit, divisor, len;
 
+	len = 0;
 	divisor = 1;
 	if (hexa == 0)
 	{
-		_putchar(hexa + '0');
-		return (0);
+		len += _putchar(hexa + '0');
+		return (len);
 	}
 
 	while (divisor <= hexa / 16)
@@ -136,23 +146,44 @@ int print_hexa(unsigned int hexa)
 	{
 		digit = hexa / divisor;
 
-		if (digit < 10)
-			_putchar(digit + '0');
-		if (digit == 10)
-			_putchar('a');
-		if (digit == 11)
-			_putchar('b');
-		if (digit == 12)
-			_putchar('c');
-		if (digit == 13)
-			_putchar('d');
-		if (digit == 14)
-			_putchar('e');
-		if (digit == 15)
-			_putchar('f');
+		if (x == 'x')
+		{
+			if (digit < 10)
+				len += _putchar(digit + '0');
+			if (digit == 10)
+				len += _putchar('a');
+			if (digit == 11)
+				len += _putchar('b');
+			if (digit == 12)
+				len += _putchar('c');
+			if (digit == 13)
+				len += _putchar('d');
+			if (digit == 14)
+				len += _putchar('e');
+			if (digit == 15)
+				len += _putchar('f');
+		}
+		else
+		{
+			if (digit < 10)
+				len += _putchar(digit + '0');
+			if (digit == 10)
+				len += _putchar('A');
+			if (digit == 11)
+				len += _putchar('B');
+			if (digit == 12)
+				len += _putchar('C');
+			if (digit == 13)
+				len += _putchar('D');
+			if (digit == 14)
+				len += _putchar('E');
+			if (digit == 15)
+				len += _putchar('F');
+		}
+		
 
 		hexa %= divisor;
 		divisor /= 16;
 	}
-	return (0);
+	return (len);
 }
