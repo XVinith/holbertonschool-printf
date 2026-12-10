@@ -63,6 +63,8 @@ int _printf(const char *format, ...)
 	va_start(args, format);
 	for (i = 0; format[i] != '\0'; i++)
 	{
+		if (format[i] == '%' && format[i + 1] == '\0')
+			return (-1);
 		if ((format[i] == '%') && var_detect(format[i + 1]))
 		{
 			if (format[i + 1] == 'd' || format[i + 1] == 'i')
