@@ -80,7 +80,7 @@ int _printf(const char *format, ...)
 			else if (format[i + 1] == 's')
 				lenght += print_str(va_arg(args, char *));
 			else if (format[i + 1] == '%')
-				lenght += print_str((char *)format + i);
+				lenght += print_str((char *)'%');
 			i++;
 		}
 		else
